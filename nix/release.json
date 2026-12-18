@@ -1,0 +1,19 @@
+{
+  "version": "0.4.2",
+  "x86_64-linux": {
+    "url": "https://github.com/crmne/mqtt-alive-daemon/releases/download/v0.4.2/mqtt-alive-daemon_0.4.2_linux_amd64.tar.gz",
+    "sha256": "958cc38b031999aee00973b435841ce9f0a651c93e8ca7c5893858deb8d33fe8"
+  },
+  "aarch64-linux": {
+    "url": "https://github.com/crmne/mqtt-alive-daemon/releases/download/v0.4.2/mqtt-alive-daemon_0.4.2_linux_arm64.tar.gz",
+    "sha256": "77abb10aca211b1f37e5a4a232e42cccab0ac02e225575f64d07e6b282602c15"
+  },
+  "x86_64-darwin": {
+    "url": "https://github.com/crmne/mqtt-alive-daemon/releases/download/v0.4.2/mqtt-alive-daemon_0.4.2_darwin_amd64.tar.gz",
+    "sha256": "97c271149caec4c30aabac8deafcf634545602c2ba9d0ffd7d978a46df52734c"
+  },
+  "aarch64-darwin": {
+    "url": "https://github.com/crmne/mqtt-alive-daemon/releases/download/v0.4.2/mqtt-alive-daemon_0.4.2_darwin_arm64.tar.gz",
+    "sha256": "dc25727d6142f996ad18f9bc012184007ff0fa162f6edbb35f540ee1308ccd8e"
+  }
+}

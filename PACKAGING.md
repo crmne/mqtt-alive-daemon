@@ -213,3 +213,12 @@ mqtt-alive-daemon & sleep 2; kill %1   # logs "Starting MQTT Alive Daemon v<vers
 test -f /etc/mqtt-alive-daemon/config.yaml.example
 systemctl cat mqtt-alive-daemon
 ```
+
+## Nix flake
+
+`flake.nix` packages the release's own build (`nix/package.nix`): the archive
+from the GitHub release, checked against the checksum in `nix/release.json`.
+native-packages writes that file from `packaging/nix/release.json.in`, and the
+Packaging workflow's `nix` job commits it to `main` after a release while the
+repository variable `PUBLISH_NIX` is `true`. Nothing else in the flake changes
+between releases, so the flake on `main` installs the latest release.

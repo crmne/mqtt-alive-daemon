@@ -41,6 +41,16 @@ brew install crmne/tap/mqtt-alive-daemon
 brew services start mqtt-alive-daemon
 ```
 
+NixOS, nix-darwin, or any system with Nix, from this repository's flake:
+
+```bash
+nix profile install github:crmne/mqtt-alive-daemon
+# or, in a flake: inputs.mqtt-alive-daemon.url = "github:crmne/mqtt-alive-daemon";
+# then add inputs.mqtt-alive-daemon.packages.${pkgs.system}.default to your packages
+```
+
+The flake installs the release's own build and follows the latest release.
+
 Prebuilt binaries for Linux, macOS, and Windows are on the [releases page](https://github.com/crmne/mqtt-alive-daemon/releases). The Linux binaries need glibc 2.35+ (Ubuntu 22.04, Debian 12, Fedora 36 or newer).
 
 macOS and Linux, from source:

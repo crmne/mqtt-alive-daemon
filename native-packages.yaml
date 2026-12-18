@@ -75,6 +75,12 @@ assets:
   ARM64:
     file: mqtt-alive-daemon_@VERSION@_linux_arm64.tar.gz
     local: dist/mqtt-alive-daemon_@VERSION@_linux_arm64.tar.gz
+  DARWIN_AMD64:
+    file: mqtt-alive-daemon_@VERSION@_darwin_amd64.tar.gz
+    local: dist/mqtt-alive-daemon_@VERSION@_darwin_amd64.tar.gz
+  DARWIN_ARM64:
+    file: mqtt-alive-daemon_@VERSION@_darwin_arm64.tar.gz
+    local: dist/mqtt-alive-daemon_@VERSION@_darwin_arm64.tar.gz
   SOURCE:
     file: mqtt-alive-daemon-@VERSION@.tar.gz
     url: https://github.com/crmne/mqtt-alive-daemon/archive/refs/tags/v@VERSION@.tar.gz
@@ -85,7 +91,22 @@ templates:
   arch/mqtt-alive-daemon/mqtt-alive-daemon.install: packaging/arch/mqtt-alive-daemon.install
   arch/mqtt-alive-daemon-git/PKGBUILD: packaging/arch/mqtt-alive-daemon-git/PKGBUILD.in
   arch/mqtt-alive-daemon-git/mqtt-alive-daemon-git.install: packaging/arch/mqtt-alive-daemon.install
+  # What the flake's package installs (nix/package.nix): the release's
+  # archives and their checksums.
+  nix/release.json: packaging/nix/release.json.in
 repositories:
+  # The flake lives in this repository (flake.nix), so its release data is
+  # committed back here after each release (packaging.yml, "nix").
+  nix:
+    url: https://github.com/crmne/mqtt-alive-daemon.git
+    branch: main
+    package_path: nix
+    files:
+      nix/release.json: nix/release.json
+    version_file: nix/release.json
+    version_pattern: '"version": "([^"]+)"'
+    title: "Point the Nix flake at mqtt-alive-daemon @VERSION@"
+    publish: push
   homebrew:
     url: https://github.com/crmne/homebrew-tap
     publish: manual

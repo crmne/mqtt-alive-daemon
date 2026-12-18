@@ -44,3 +44,34 @@ jobs:
       version: ${{ inputs.version || '' }}
       publish: ${{ inputs.publish == true && inputs.version != '' }}
     secrets: inherit
+
+  # The flake's release data (nix/release.json), committed to main after a
+  # release while the variable PUBLISH_NIX is true. native-packages wrote it
+  # with the packages, from packaging/nix/release.json.in, so the flake's
+  # package (nix/package.nix) installs this release from then on.
+  nix:
+    needs: packaging
+    if: inputs.version != '' && inputs.publish == true && !contains(inputs.version, '-') && vars.PUBLISH_NIX == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+      - run: gem install native-packages --version 0.10.0 --no-document
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-packages
+          path: dist/native-packages
+      - name: Commit the release data to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_AUTHOR_NAME: ${{ github.actor }}
+          GIT_AUTHOR_EMAIL: ${{ github.actor }}@users.noreply.github.com
+          GIT_COMMITTER_NAME: ${{ github.actor }}
+          GIT_COMMITTER_EMAIL: ${{ github.actor }}@users.noreply.github.com
+        run: |
+          gh auth setup-git
+          native-packages publish --from dist/native-packages --to nix
